@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Bro!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0f19;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ----------------------------------------- */
+        /* STYLE HALAMAN VERIFIKASI (GATE)           */
+        /* ----------------------------------------- */
+        .gate-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0b0f19;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .gate-card {
+            background: rgba(26, 32, 44, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 350px;
+            width: 85%;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .gate-card h2 {
+            color: #ffffff;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .gate-card p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #2d3748;
+            background: #1a202c;
+            color: #ffffff;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .gate-input:focus {
+            border-color: #00d2ff;
+        }
+
+        .gate-btn {
+            background: linear-gradient(135deg, #00d2ff, #00a8ff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .error-msg {
+            color: #ff4757;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Kelas untuk menghilangkan gate setelah sukses */
+        .gate-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        /* ----------------------------------------- */
+        /* STYLE UTAMA KARTU UCAPAN                 */
+        /* ----------------------------------------- */
+        .bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: 20%;
+            left: 15%;
+            z-index: 1;
+        }
+        .bg-glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 165, 0, 0.1) 0%, rgba(0,0,0,0) 70%);
+            bottom: 10%;
+            right: 10%;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(26, 32, 44, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 210, 255, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            z-index: 2;
+            position: relative;
+        }
+
+        .icon-box {
+            background: linear-gradient(135deg, #00d2ff, #00a8ff);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.2rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .target-name {
+            color: #00d2ff;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .wishes {
+            color: #a0aec0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+
+        .sender-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sender-name {
+            color: #ffa502;
+            font-weight: bold;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gate-overlay" id="gateOverlay">
+        <div class="gate-card">
+            <h2>Konfirmasi Identitas</h2>
+            <p>Masukkan tahun lahirmu untuk melihat pesan ini:</p>
+            <input type="number" class="gate-input" id="birthYearInput" placeholder="Contoh: 2000" min="1950" max="2026">
+            <button class="gate-btn" onclick="checkYear()">Masuk</button>
+            <div class="error-msg" id="errorMsg">Tahun lahir salah! Coba ingat-ingat lagi, Bro.</div>
+        </div>
+    </div>
+
+    <div class="bg-glow"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="card">
+        <div class="icon-box">⚡</div>
+        
+        <h1>Happy Birthday</h1>
+        <span class="target-name">Bro!!</span> 
+        
+        <p class="wishes">
+            Selamat ulang tahun, Bro! Semoga sehat selalu, panjang umur, dan semua urusan dilancarkan. Semangat ya!
+        </p>
+        
+        <div class="sender-tag">
+            From: <span class="sender-name">...</span>
+        </div>
+    </div>
+
+    <script>
+        function checkYear() {
+            const inputYear = document.getElementById('birthYearInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const gateOverlay = document.getElementById('gateOverlay');
+            
+            // GANTI TAHUN DI BAWAH INI sesuai dengan tahun lahir temanmu (misal: 2002)
+            const correctYear = "2006"; 
+
+            if (inputYear === correctYear) {
+                // Jika benar, sembunyikan halaman verifikasi dengan efek transisi
+                gateOverlay.classList.add('gate-hidden');
+            } else {
+                // Jika salah, tampilkan pesan error
+                errorMsg.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>
